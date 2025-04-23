@@ -1,11 +1,9 @@
-# Name der App
+# Lost Places
 
-**Füge hier einen kurzen, knackigen Slogan ein, um deine App zu bewerben.**
+**Lost Places: Entdecke das Vergessene. Erlebe das Abenteuer.**
 
-Beschreibe hier in ein paar Sätzen, was deine App bietet.
-
-Für wen ist sie geeignet? Welches Problem löst sie? Was macht deine App anders/besser als andere Apps?
-Vermeide es, hier allzusehr in technische Details zu gehen.
+ Die App richtet sich an Urbex-Enthusiasten, Fotografen und Abenteuer­reisende, die abseits der üblichen Pfade einzigartige Entdeckungen machen möchten.
+ Sie löst das Problem, geeignete und sichere Lost-Places-Standorte zu finden, indem sie geprüfte Infos, exakte Weg­beschreibungen und Community-Bewertungen bündelt
 
 
 ## Design
