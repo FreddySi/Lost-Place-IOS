@@ -7,19 +7,14 @@
 
 
 ## Design
-Füge hier am Ende die Screenshots deiner App ein (achte hierbei auf die Guidelines).
 
 <p>
   <img src="./img/93705DFC-0FB0-4CA4-AFC7-F87DFB663315_4_5005_c.jpeg" width="200">
-  <img src="./img/screen2.png" width="200">
-  <img src="./img/screen3.png" width="200">
 </p>
 
 
 ## Features
 
-
-**Tipp: Du kannst diese Punkte auch am Anfang ausfüllen und mit der Zeit abhaken, sodass am Ende eine vollständige Liste entsteht.**
 
 - [ ] Bilder aufnhemen
 - [ ] Routenplaner
@@ -45,10 +40,10 @@ Cloud mit Firebase: Um Daten geräteübergreifend zu synchronisieren und mit and
 
 
 #### API Calls
-Welche APIs verwendest du?
+
 
 #### 3rd-Party Frameworks
-Verwendest du Frameworks, die nicht von dir stammen? Bspw. Swift Packages für Firebase, fertige SwiftUI-Views o.Ä.? Gib diese hier an.
+
 
 
 ## Ausblick
