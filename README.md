@@ -49,6 +49,7 @@ Geonames API
 
 #### 3rd-Party Frameworks
 
+Framework zur Einbindung der Kamera
 https://github.com/Mijick/Camera
 
 ## Ausblick
