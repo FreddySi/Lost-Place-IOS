@@ -17,13 +17,13 @@ Füge hier am Ende die Screenshots deiner App ein (achte hierbei auf die Guideli
 
 
 ## Features
-Hier kommen alle Features rein, welche deine App bietet.
+
 
 **Tipp: Du kannst diese Punkte auch am Anfang ausfüllen und mit der Zeit abhaken, sodass am Ende eine vollständige Liste entsteht.**
 
 - [ ] Bilder aufnhemen
 - [ ] Routenplaner
-- [ ] ...
+- [ ] Makierungen setzen 
 
 
 ## Technischer Aufbau
