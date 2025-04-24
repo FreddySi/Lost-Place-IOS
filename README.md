@@ -21,8 +21,8 @@ Hier kommen alle Features rein, welche deine App bietet.
 
 **Tipp: Du kannst diese Punkte auch am Anfang ausfüllen und mit der Zeit abhaken, sodass am Ende eine vollständige Liste entsteht.**
 
-- [x] Feature 1
-- [x] Feature 2
+- [ ] Bilder aufnhemen
+- [ ] Routenplaner
 - [ ] ...
 
 
@@ -32,7 +32,7 @@ Hier kommen alle Features rein, welche deine App bietet.
 Eine kurze Beschreibung deiner Ordnerstruktur und Architektur (MVVM, Repositories) um Außenstehenden zu helfen, sich in deinem Projekt zurecht zu finden.
 
 #### Datenspeicherung
-Welche Daten speicherst du? Wo und wie (Firebase, Core Data)? Erkläre hier auch, warum du den jeweiligen Dienst nutzt (offline-first, Sync usw.).
+Firebase Erkläre hier auch, warum du den jeweiligen Dienst nutzt (offline-first, Sync usw.).
 
 #### API Calls
 Welche APIs verwendest du?
@@ -44,6 +44,6 @@ Verwendest du Frameworks, die nicht von dir stammen? Bspw. Swift Packages für F
 ## Ausblick
 Beschreibe hier, wo die Reise nach deinem Praxisprojekt hin geht. Was möchtest du in Zukunft noch ergänzen?
 
-- [ ] Geplantes Feature 1
-- [ ] Geplantes Feature 2
-- [ ] ...
+- [ ] Community anbindung
+- [ ] Austausch von Erfahrungen
+- [ ] Austausch von Bildern
