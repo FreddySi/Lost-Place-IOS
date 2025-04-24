@@ -1,6 +1,7 @@
 # Lost Places
 
-**Lost Places: Entdecke das Vergessene. Erlebe das Abenteuer.**
+**Lost Places: 
+Entdecke das Vergessene. Erlebe das Abenteuer.**
 
  Die App richtet sich an Urbex-Enthusiasten, Fotografen und Abenteuer­reisende, die abseits der üblichen Pfade einzigartige Entdeckungen machen möchten.
  Sie löst das Problem, geeignete und sichere Lost-Places-Standorte zu finden, indem sie geprüfte Infos, exakte Weg­beschreibungen und Community-Bewertungen bündelt
