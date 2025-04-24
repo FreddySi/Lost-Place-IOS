@@ -27,12 +27,22 @@ Füge hier am Ende die Screenshots deiner App ein (achte hierbei auf die Guideli
 
 
 ## Technischer Aufbau
+Die App ist nach dem MVVM-Architekturpattern mit einem Repository-Layer aufgebaut, um eine klare Trennung von UI, Logik und Datenzugriff zu gewährleisten.
 
 #### Projektaufbau
-Eine kurze Beschreibung deiner Ordnerstruktur und Architektur (MVVM, Repositories) um Außenstehenden zu helfen, sich in deinem Projekt zurecht zu finden.
+Meine App basiert auf der MVVM-Architektur, wobei das Repository Pattern zum Einsatz kommt, um den Datenzugriff vom ViewModel zu entkoppeln. Dies sorgt für eine saubere Trennung der Verantwortlichkeiten und ermöglicht eine bessere Testbarkeit und Wartbarkeit der Anwendung.
 
 #### Datenspeicherung
-Firebase Erkläre hier auch, warum du den jeweiligen Dienst nutzt (offline-first, Sync usw.).
+Die App nutzt das MVVM-Architekturpattern mit Repository Pattern. Zur Datenspeicherung kommen sowohl SwiftData (für lokale, offline-verfügbare Daten) als auch Firebase (für cloudbasierte Synchronisation) zum Einsatz.
+Gespeichert werden:
+
+- Profildaten der Nutzer (z. B. Name, Avatar, Einstellungen)
+
+- Orte von Lost Places (inkl. Titel, Beschreibung, Bilder, GPS-Koordinaten)
+
+Lokal mit SwiftData: Für schnellen Offline-Zugriff auf bereits geladene Daten.
+Cloud mit Firebase: Um Daten geräteübergreifend zu synchronisieren und mit anderen zu teilen.
+
 
 #### API Calls
 Welche APIs verwendest du?
