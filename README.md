@@ -10,7 +10,7 @@
 Füge hier am Ende die Screenshots deiner App ein (achte hierbei auf die Guidelines).
 
 <p>
-  <img src="./img/screen1.png" width="200">
+  <img src="./img/93705DFC-0FB0-4CA4-AFC7-F87DFB663315_4_5005_c.jpeg" width="200">
   <img src="./img/screen2.png" width="200">
   <img src="./img/screen3.png" width="200">
 </p>
