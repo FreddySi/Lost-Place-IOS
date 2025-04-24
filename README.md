@@ -41,6 +41,10 @@ Cloud mit Firebase: Um Daten geräteübergreifend zu synchronisieren und mit and
 
 #### API Calls
 
+OpenStreetMap
+Overpass Api
+Flickr API 
+Geonames API
 
 #### 3rd-Party Frameworks
 
