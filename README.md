@@ -4,7 +4,7 @@
 **Entdecke das Vergessene. Erlebe das Abenteuer.**
 
  Die App richtet sich an Urbex-Enthusiasten, Fotografen und Abenteuer­reisende, die abseits der üblichen Pfade einzigartige Entdeckungen machen möchten.
- Sie löst das Problem, geeignete und sichere Lost-Places-Standorte zu finden, indem sie geprüfte Infos, exakte Weg­beschreibungen und Community-Bewertungen bündelt
+ Sie löst das Problem, geeignete und sichere Lost-Places-Standorte zu finden, indem sie geprüfte Infos, exakte Weg­beschreibungen und Community-Bewertungen bündelt.
 
 
 ## Design
@@ -26,7 +26,7 @@
 Die App ist nach dem MVVM-Architekturpattern mit einem Repository-Layer aufgebaut, um eine klare Trennung von UI, Logik und Datenzugriff zu gewährleisten.
 
 #### Projektaufbau
-Meine App basiert auf der MVVM-Architektur, wobei das Repository Pattern zum Einsatz kommt, um den Datenzugriff vom ViewModel zu entkoppeln. Dies sorgt für eine saubere Trennung der Verantwortlichkeiten und ermöglicht eine bessere Testbarkeit und Wartbarkeit der Anwendung.
+Die App basiert auf der MVVM-Architektur, wobei das Repository Pattern zum Einsatz kommt, um den Datenzugriff vom ViewModel zu entkoppeln. Dies sorgt für eine saubere Trennung der Verantwortlichkeiten und ermöglicht eine bessere Testbarkeit und Wartbarkeit der Anwendung.
 
 #### Datenspeicherung
 Die App nutzt das MVVM-Architekturpattern mit Repository Pattern. Zur Datenspeicherung kommen sowohl SwiftData (für lokale, offline-verfügbare Daten) als auch Firebase (für cloudbasierte Synchronisation) zum Einsatz.
@@ -42,10 +42,10 @@ Cloud mit Firebase: Um Daten geräteübergreifend zu synchronisieren und mit and
 
 #### API Calls
 
-OpenStreetMap
-Overpass Api
-Flickr API 
-Geonames API
+OpenStreetMap,
+Overpass Api,
+Flickr API, 
+Geonames API,
 
 #### 3rd-Party Frameworks
 
