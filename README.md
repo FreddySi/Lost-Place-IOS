@@ -26,7 +26,7 @@
 Die App ist nach dem MVVM-Architekturpattern mit einem Repository-Layer aufgebaut, um eine klare Trennung von UI, Logik und Datenzugriff zu gewährleisten.
 
 #### Projektaufbau
-Meine App basiert auf der MVVM-Architektur, wobei das Repository Pattern zum Einsatz kommt, um den Datenzugriff vom ViewModel zu entkoppeln. Dies sorgt für eine saubere Trennung der Verantwortlichkeiten und ermöglicht eine bessere Testbarkeit und Wartbarkeit der Anwendung.
+Die App basiert auf der MVVM-Architektur, wobei das Repository Pattern zum Einsatz kommt, um den Datenzugriff vom ViewModel zu entkoppeln. Dies sorgt für eine saubere Trennung der Verantwortlichkeiten und ermöglicht eine bessere Testbarkeit und Wartbarkeit der Anwendung.
 
 #### Datenspeicherung
 Die App nutzt das MVVM-Architekturpattern mit Repository Pattern. Zur Datenspeicherung kommen sowohl SwiftData (für lokale, offline-verfügbare Daten) als auch Firebase (für cloudbasierte Synchronisation) zum Einsatz.
