@@ -6,6 +6,9 @@
 //
 
 import SwiftUI
+import SwiftData
+import Foundation
+
 
 struct LoginView: View {
     @State private var email: String = ""
