@@ -17,9 +17,11 @@
 ## Features
 
 
+- [x] LogIn
+- [x] Favoriten
+- [ ] Makierungen setzen
 - [ ] Bilder aufnhemen
 - [ ] Routenplaner
-- [ ] Makierungen setzen 
 
 
 ## Technischer Aufbau
