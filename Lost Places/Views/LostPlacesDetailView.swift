@@ -39,6 +39,6 @@ struct LostPlaceDetailView: View {
     }
 }
 
-#Preview {
-    LostPlacesDetailView()
-}
+//#Preview {
+//    LostPlaceDetailView(, place: <#LostPlace#>)
+//}

@@ -1,0 +1,117 @@
+//
+//  LoginViewModel.swift
+//  Lost Places
+//
+//  Created by Frederik Simons on 02.05.25.
+//
+
+import Foundation
+import FirebaseAuth
+import Firebase
+import FirebaseFirestore
+
+@MainActor
+class LoginViewModel: ObservableObject {
+    @Published var user: FirestoreUser?
+    @Published var errorMessage: String?
+
+    private let auth = Auth.auth()
+    private let firestore = Firestore.firestore()
+
+    var isUserLoggedIn: Bool {
+        self.user != nil
+    }
+
+    init() {
+        self.checkLoginState()
+    }
+
+    func loginAnonymously() {
+        Task {
+            do {
+                let result = try await auth.signInAnonymously()
+                self.createFirestoreUser(username: "anonym", userId: result.user.uid, email: "anonym")
+            } catch {
+                errorMessage = "Anmeldung fehlgeschlagen: \(error.localizedDescription)"
+                print(error)
+            }
+        }
+    }
+
+    func registerUser(withEmail email: String, username: String, password: String, passwordValidation: String) {
+        guard email.contains("@") else {
+            self.errorMessage = "Email-Adresse ungültig"
+            return
+        }
+
+        Task {
+            do {
+                let result = try await auth.createUser(withEmail: email, password: password)
+                let firebaseAuthUserId = result.user.uid
+                self.createFirestoreUser(username: username, userId: firebaseAuthUserId, email: email)
+            } catch {
+                errorMessage = "Account konnte nicht angelegt werden: \(error.localizedDescription)"
+                print(error)
+            }
+        }
+    }
+
+    func loginUser(withEmail email: String, password: String) {
+        Task {
+            do {
+                let result = try await auth.signIn(withEmail: email, password: password)
+                let authUserId = result.user.uid
+                self.readUser(userId: authUserId)
+            } catch {
+                errorMessage = "Login fehlgeschlagen: \(error.localizedDescription)"
+                print(error)
+            }
+        }
+    }
+
+    func logout() {
+        do {
+            try auth.signOut()
+            self.user = nil
+        } catch {
+            errorMessage = "Abmelden fehlgeschlagen: \(error.localizedDescription)"
+            print(error)
+        }
+    }
+
+    private func readUser(userId: String) {
+        Task {
+            do {
+                let document = try await self.firestore.collection("users").document(userId).getDocument()
+                self.user = try document.data(as: FirestoreUser.self)
+            } catch {
+                errorMessage = "Benutzer lesen: \(error.localizedDescription)"
+                print(error)
+            }
+        }
+    }
+
+    private func createFirestoreUser(username: String, userId: String, email: String) {
+        let newUser = FirestoreUser(
+            userId: userId,
+            email: email,
+            username: username,
+            registrationDate: Date(),
+            shouldReceiveNewsletter: false
+        )
+
+        do {
+            try self.firestore.collection("users").document(userId).setData(from: newUser)
+            self.user = newUser
+        } catch {
+            self.errorMessage = "Nutzer konnte nicht erstellt werden: \(error.localizedDescription)"
+            print(error)
+        }
+    }
+
+    private func checkLoginState() {
+        if let currentUser = self.auth.currentUser {
+            self.readUser(userId: currentUser.uid)
+        }
+    }
+}

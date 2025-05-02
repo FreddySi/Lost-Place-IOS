@@ -13,9 +13,9 @@ struct FavoritesView: View {
     var body: some View {
         List {
             ForEach(viewModel.places.filter { viewModel.favorites.contains($0.id) }) { place in
-                NavigationLink(value: place) {
+//                NavigationLink(value: place) {
                     Text(place.name)
-                }
+                //}
             }
         }
         .navigationDestination(for: LostPlace.self) { place in

@@ -9,7 +9,7 @@ import Foundation
 import CoreLocation
 
 
-struct LostPlace: Identifiable, Codable {
+struct LostPlace: Identifiable, Codable, Hashable {
     let id: UUID
     let name: String
     let description: String

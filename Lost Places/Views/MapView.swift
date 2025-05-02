@@ -31,5 +31,5 @@ struct MapView: UIViewRepresentable {
     }
 }
 #Preview {
-    MapView()
+    LostPlaceTabView()
 }

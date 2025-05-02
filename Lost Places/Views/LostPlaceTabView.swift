@@ -9,8 +9,9 @@ import SwiftUI
 
 
 struct LostPlaceTabView: View {
-    var body: some Scene {
-            WindowGroup {
+    @StateObject private var viewModel = LostPlacesViewModel()
+    var body: some View {
+           
                 TabView {
                     NavigationStack {
                         LostPlaceListView()
@@ -44,9 +45,9 @@ struct LostPlaceTabView: View {
                         Label("Einstellungen", systemImage: "gear")
                     }
                 }
-                .environmentObject(viewModel)
-                .tint(.orange)
-            }
+                .environmentObject(LostPlacesViewModel())
+                .tint(.black)
+            
         }
     }
 

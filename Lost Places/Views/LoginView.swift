@@ -16,6 +16,9 @@ struct LoginView: View {
     @State private var isSecure: Bool = true
     
     var body: some View {
+        ZStack{
+            LinearGradient(colors: [.black,.gray], startPoint: .topLeading, endPoint: .bottomTrailing)
+                .ignoresSafeArea()
         VStack(spacing: 20) {
             Text("Login")
                 .font(.largeTitle)
@@ -48,16 +51,16 @@ struct LoginView: View {
             }) {
                 Text(isSecure ? "Passwort anzeigen" : "Passwort verbergen")
                     .font(.caption)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.white)
             }
-
+            
             
             Button(action: {
                 resetPassword()
             }) {
                 Text("Passwort vergessen?")
                     .font(.caption)
-                    .foregroundColor(.blue)
+                    .foregroundColor(.white)
             }
             
             
@@ -71,7 +74,7 @@ struct LoginView: View {
                     .foregroundColor(.white)
                     .cornerRadius(10)
             }
-
+            
             
             Button(action: {
                 register()
@@ -80,9 +83,9 @@ struct LoginView: View {
                     .font(.footnote)
                     .foregroundColor(.blue)
             }
-
+            
             Divider().padding(.vertical)
-
+            
             
             Button(action: {
                 loginWithGoogle()
@@ -97,7 +100,7 @@ struct LoginView: View {
                 .foregroundColor(.white)
                 .cornerRadius(10)
             }
-
+            
             
             Button(action: {
                 loginWithFacebook()
@@ -112,10 +115,11 @@ struct LoginView: View {
                 .foregroundColor(.white)
                 .cornerRadius(10)
             }
-
+            
             Spacer()
         }
         .padding()
+    }
     }
 
     
