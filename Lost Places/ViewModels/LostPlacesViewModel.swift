@@ -17,6 +17,18 @@ class LostPlacesViewModel: ObservableObject {
         loadPlaces()
         loadFavorites()
     }
+    func addFavoritePlace(name: String, street: String, houseNumber: String, postalCode: String, city: String) {
+        let newPlace = LostPlace(
+            id: UUID(),
+            name: name,
+            description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)",
+            imageName: "placeholder-image", // set a default placeholder image in Assets
+            latitude: 0.0,
+            longitude: 0.0
+        )
+        places.append(newPlace)
+        toggleFavorite(newPlace)
+    }
     
     private func loadPlaces() {
         guard let url = Bundle.main.url(forResource: "lostplaces", withExtension: "json"),
@@ -45,3 +57,4 @@ class LostPlacesViewModel: ObservableObject {
         UserDefaults.standard.set(ids, forKey: "favorites")
     }
 }
+

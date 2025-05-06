@@ -1,0 +1,75 @@
+//
+//  AddFavoritePlaceView.swift
+//  Lost Places
+//
+//  Created by Frederik Simons on 05.05.25.
+//
+
+import SwiftUI
+
+struct AddFavoritePlaceView: View {
+    @EnvironmentObject var viewModel: LostPlacesViewModel
+    @Environment(\.presentationMode) var presentationMode
+    @State private var name = ""
+    @State private var street = ""
+    @State private var houseNumber = ""
+    @State private var postalCode = ""
+    @State private var city = ""
+    @State private var showErrorAlert = false
+    @State private var errorMessage: String?
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section(header: Text("Ort Details")) {
+                    TextField("Name", text: $name)
+                    TextField("Straße", text: $street)
+                    TextField("Hausnummer", text: $houseNumber)
+                    TextField("PLZ", text: $postalCode)
+                        .keyboardType(.numberPad)
+                    TextField("Ort", text: $city)
+                }
+            }
+            .navigationTitle("Neuer Favorit")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Speichern") {
+                        // Validierung
+                        guard !name.isEmpty,
+                              !street.isEmpty,
+                              !houseNumber.isEmpty,
+                              !postalCode.isEmpty,
+                              !city.isEmpty else {
+                            errorMessage = "Bitte alle Felder ausfüllen"
+                            showErrorAlert = true
+                            return
+                        }
+                        // Hinzufügen
+                        viewModel.addFavoritePlace(
+                            name: name,
+                            street: street,
+                            houseNumber: houseNumber,
+                            postalCode: postalCode,
+                            city: city
+                        )
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Abbrechen") {
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+            }
+            .alert("Fehler", isPresented: $showErrorAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(errorMessage ?? "Unbekannter Fehler")
+            }
+        }
+    }
+}
+
+#Preview {
+    AddFavoritePlaceView()
+}

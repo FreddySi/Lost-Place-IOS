@@ -6,12 +6,23 @@
 //
 
 import SwiftUI
-
+import FirebaseCore
 @main
 struct Lost_PlacesApp: App {
+    init() {
+        FirebaseConfiguration.shared.setLoggerLevel(.min)
+        FirebaseApp.configure()
+        
+    }
+    @StateObject private var userviewModel = LoginViewModel()
     var body: some Scene {
         WindowGroup {
-            LostPlaceTabView()
+            if userviewModel.isUserLoggedIn {
+                LostPlaceTabView()
+            }else{
+                LoginView()
+            }
         }
+        .environmentObject(userviewModel)
     }
 }

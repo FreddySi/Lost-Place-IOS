@@ -9,22 +9,34 @@ import SwiftUI
 
 struct FavoritesView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
-    
+    @State private var showAddFavorite = false
+
     var body: some View {
-        List {
-            ForEach(viewModel.places.filter { viewModel.favorites.contains($0.id) }) { place in
-//                NavigationLink(value: place) {
-                    Text(place.name)
-                //}
+        NavigationStack {
+            List {
+                ForEach(viewModel.places.filter { viewModel.favorites.contains($0.id) }) { place in
+                    NavigationLink(destination: LostPlaceDetailView(place: place)) {
+                        Text(place.name)
+                    }
+                }
             }
-        }
-        .navigationDestination(for: LostPlace.self) { place in
-            LostPlaceDetailView(place: place)
+            .navigationTitle("Favoriten")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(action: { showAddFavorite = true }) {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showAddFavorite) {
+                AddFavoritePlaceView()
+                    .environmentObject(viewModel)
+            }
         }
     }
 }
 
-
 #Preview {
     FavoritesView()
+        .environmentObject(LostPlacesViewModel())
 }
