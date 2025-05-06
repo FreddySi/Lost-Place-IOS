@@ -7,6 +7,7 @@
 
 import SwiftUI
 import FirebaseCore
+
 @main
 struct Lost_PlacesApp: App {
     init() {
