@@ -18,6 +18,13 @@ struct FavoritesView: View {
                     NavigationLink(destination: LostPlaceDetailView(place: place)) {
                         Text(place.name)
                     }
+                    .swipeActions(edge: .trailing) {
+                        Button(role: .destructive) {
+                            viewModel.toggleFavorite(place)
+                        } label: {
+                            Label("Löschen", systemImage: "trash")
+                        }
+                    }
                 }
             }
             .navigationTitle("Favoriten")

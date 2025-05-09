@@ -34,17 +34,16 @@ struct AddFavoritePlaceView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Speichern") {
-                        // Validierung
+                        
                         guard !name.isEmpty,
                               !street.isEmpty,
-                              !houseNumber.isEmpty,
                               !postalCode.isEmpty,
                               !city.isEmpty else {
                             errorMessage = "Bitte alle Felder ausfüllen"
                             showErrorAlert = true
                             return
                         }
-                        // Hinzufügen
+                        
                         viewModel.addFavoritePlace(
                             name: name,
                             street: street,

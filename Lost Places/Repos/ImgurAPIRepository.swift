@@ -10,7 +10,7 @@ import Foundation
 class ImgurAPIRepository {
     func uploadImage(_ data: Data) async throws -> ImgurUploadResponse {
         let header = [
-            "Authorization": "Client-ID MEINE-CLIENT-ID", // TODO: in ApiKey-Datei auslagern
+            "Authorization": "Client-ID ", // TODO: in ApiKey-Datei auslagern
             "Content-Type": "application/json"
         ]
 
