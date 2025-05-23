@@ -84,7 +84,7 @@ struct LoginView: View {
                 
                 Divider().padding(.vertical)
                 
-                Button(action: { loginViewModel.loginAnonymously()/* TODO: Google Sign-In */ }) {
+                Button(action: { /* TODO: Google Sign-In */ }) {
                     HStack {
                         Image(systemName: "globe")
                         Text("Mit Google anmelden")

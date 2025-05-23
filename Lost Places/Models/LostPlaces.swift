@@ -16,7 +16,11 @@ struct LostPlace: Identifiable, Codable, Hashable {
     let imageName: String
     let latitude: Double
     let longitude: Double
+    var imageUrl: String?
+    var userImages: [String] = []
+
     var locationCoordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+        
     }
 }

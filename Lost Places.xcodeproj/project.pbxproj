@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		560359362DDF1D68006B2097 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 560359352DDF1D68006B2097 /* FirebaseStorage */; };
 		56C4AF4F2DC504DE007E9A36 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 56C4AF4E2DC504DE007E9A36 /* FirebaseAnalytics */; };
 		56C4AF512DC504E6007E9A36 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 56C4AF502DC504E6007E9A36 /* FirebaseAuth */; };
 		56C4AF532DC5051D007E9A36 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 56C4AF522DC5051D007E9A36 /* FirebaseCrashlytics */; };
@@ -63,6 +64,7 @@
 				56C4AFAA2DC51008007E9A36 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
 				56C4AFB02DC51025007E9A36 /* FirebaseCore in Frameworks */,
 				56C4AFA62DC50FB6007E9A36 /* FirebaseFirestore in Frameworks */,
+				560359362DDF1D68006B2097 /* FirebaseStorage in Frameworks */,
 				56C4AF512DC504E6007E9A36 /* FirebaseAuth in Frameworks */,
 				56C4AFAE2DC51014007E9A36 /* FirebaseAppDistribution-Beta in Frameworks */,
 			);
@@ -141,6 +143,7 @@
 				56C4AFAB2DC5100E007E9A36 /* FirebaseAppCheck */,
 				56C4AFAD2DC51014007E9A36 /* FirebaseAppDistribution-Beta */,
 				56C4AFAF2DC51025007E9A36 /* FirebaseCore */,
+				560359352DDF1D68006B2097 /* FirebaseStorage */,
 			);
 			productName = "Lost Places";
 			productReference = 56C259282DBA5B1D005E1FB1 /* Lost Places.app */;
@@ -589,6 +592,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		560359352DDF1D68006B2097 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 56C4AF4C2DC504C4007E9A36 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
 		56C4AF4E2DC504DE007E9A36 /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 56C4AF4C2DC504C4007E9A36 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

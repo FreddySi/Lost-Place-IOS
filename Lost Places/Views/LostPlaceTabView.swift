@@ -11,42 +11,43 @@ import SwiftUI
 struct LostPlaceTabView: View {
     @StateObject private var viewModel = LostPlacesViewModel()
     var body: some View {
-           
-                TabView {
-                    NavigationStack {
-                        LostPlaceListView()
-                            .navigationTitle("Lost Places")
-                    }
-                    .tabItem {
-                        Label("Entdecken", systemImage: "magnifyingglass")
-                    }
-                    
-                    NavigationStack {
-                        MapOverviewView()
-                            .navigationTitle("Karte")
-                    }
-                    .tabItem {
-                        Label("Karte", systemImage: "map")
-                    }
-                    
-                    NavigationStack {
-                        FavoritesView()
-                            .navigationTitle("Favoriten")
-                    }
-                    .tabItem {
-                        Label("Favoriten", systemImage: "star.fill")
-                    }
-                    
-                    NavigationStack {
-                        SettingsView()
-                            .navigationTitle("Einstellungen")
-                    }
-                    .tabItem {
-                        Label("Einstellungen", systemImage: "gear")
-                    }
+        
+            
+            TabView {
+                NavigationStack {
+                    LostPlaceListView()
+                        .navigationTitle("Lost Places")
                 }
-                .environmentObject(LostPlacesViewModel())
-                .tint(.black)
+                .tabItem {
+                    Label("Bilder", systemImage: "photo.badge.plus")
+                }
+                
+                NavigationStack {
+                    MapView()
+                        .navigationTitle("Karte")
+                }
+                .tabItem {
+                    Label("Karte", systemImage: "map.fill")
+                }
+                
+                NavigationStack {
+                    FavoritesView()
+                        .navigationTitle("Favoriten")
+                }
+                .tabItem {
+                    Label("Favoriten", systemImage: "star.fill")
+                }
+                
+                NavigationStack {
+                    SettingsView()
+                        .navigationTitle("Einstellungen")
+                }
+                .tabItem {
+                    Label("Einstellungen", systemImage: "gearshape.fill")
+                }
+            }
+            .environmentObject(LostPlacesViewModel())
+            .tint(.black)
             
         }
     }

@@ -14,6 +14,7 @@ import FirebaseFirestore
 class LoginViewModel: ObservableObject {
     @Published var user: FirestoreUser?
     @Published var errorMessage: String?
+    @Published var isUsernameAvailable: Bool?
 
     private let auth = Auth.auth()
     private let firestore = Firestore.firestore()
@@ -26,14 +27,34 @@ class LoginViewModel: ObservableObject {
         self.checkLoginState()
     }
 
-    func loginAnonymously() {
-        Task {
-            do {
-                let result = try await auth.signInAnonymously()
-                self.createFirestoreUser(username: "anonym", userId: result.user.uid, email: "anonym")
-            } catch {
-                errorMessage = "Anmeldung fehlgeschlagen: \(error.localizedDescription)"
-                print(error)
+    // Anonyme Anmeldung entfernt / auskommentiert
+
+//    func loginAnonymously() {
+//        Task {
+//            do {
+//                let result = try await auth.signInAnonymously()
+//                self.createFirestoreUser(username: "anonym", userId: result.user.uid, email: "anonym")
+//            } catch {
+//                errorMessage = "Anmeldung fehlgeschlagen: \(error.localizedDescription)"
+//                print(error)
+//            }
+//        }
+//    }
+
+    func checkUsernameAvailability(_ username: String) async {
+        do {
+            let querySnapshot = try await firestore.collection("users")
+                .whereField("username", isEqualTo: username.lowercased())
+                .getDocuments()
+            
+            DispatchQueue.main.async {
+               
+                self.isUsernameAvailable = querySnapshot.documents.isEmpty
+            }
+        } catch {
+            DispatchQueue.main.async {
+                self.errorMessage = "Fehler bei der Prüfung des Benutzernamens: \(error.localizedDescription)"
+                self.isUsernameAvailable = nil
             }
         }
     }
@@ -95,7 +116,7 @@ class LoginViewModel: ObservableObject {
         let newUser = FirestoreUser(
             userId: userId,
             email: email,
-            username: username,
+            username: username.lowercased(),
             registrationDate: Date(),
             shouldReceiveNewsletter: false
         )

@@ -23,7 +23,7 @@ class ImagePickerViewModel: ObservableObject {
         Task {
             do {
                 guard let imageData = try await self.photoPickerItem?.loadTransferable(type: Data.self) else {
-                    self.errorMessage = "Bldadaten konnten nicht gelesen werden"
+                    self.errorMessage = "Bild daten konnten nicht gelesen werden"
                     return
                 }
 

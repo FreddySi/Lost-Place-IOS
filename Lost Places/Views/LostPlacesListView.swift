@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import PhotosUI
+import UIKit
 
 struct LostPlaceListView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
@@ -36,6 +38,7 @@ struct LostPlaceListView: View {
     }
 }
 
-//#Preview {
-//    LostPlacesListView()
-//}
+#Preview {
+LostPlaceListView()
+        .environmentObject(LostPlacesViewModel())
+}

@@ -30,7 +30,7 @@ struct LostPlaceDetailView: View {
                 }
                 Text(place.description)
                     .font(.body)
-                MapView(coordinate: place.locationCoordinate)
+                MapView()
                     .frame(height: 200)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }

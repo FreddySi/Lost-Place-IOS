@@ -22,7 +22,7 @@ class LostPlacesViewModel: ObservableObject {
             id: UUID(),
             name: name,
             description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)",
-            imageName: "placeholder-image", // set a default placeholder image in Assets
+            imageName: "placeholder-image",
             latitude: 0.0,
             longitude: 0.0
         )
@@ -56,5 +56,16 @@ class LostPlacesViewModel: ObservableObject {
         let ids = favorites.map { $0.uuidString }
         UserDefaults.standard.set(ids, forKey: "favorites")
     }
+    func addImageUrl(_ url: String, to place: LostPlace) {
+            if let index = places.firstIndex(where: { $0.id == place.id }) {
+                places[index].imageUrl = url
+                // Speichern z.B. mit Firestore oder lokal
+            }
+        }
+    func addUserImage(_ url: String, to place: LostPlace) {
+            if let index = places.firstIndex(where: { $0.id == place.id }) {
+                places[index].userImages.append(url)
+            }
+        }
 }
 
