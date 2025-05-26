@@ -10,6 +10,7 @@ import SwiftUI
 
 struct LostPlaceTabView: View {
     @StateObject private var viewModel = LostPlacesViewModel()
+    @StateObject private var imagePickerViewModel = ImagePickerViewModel()
     var body: some View {
         
             
@@ -19,7 +20,7 @@ struct LostPlaceTabView: View {
                         .navigationTitle("Lost Places")
                 }
                 .tabItem {
-                    Label("Bilder", systemImage: "photo.badge.plus")
+                    Label("Lost Places", systemImage: "photo.badge.plus")
                 }
                 
                 NavigationStack {
@@ -46,7 +47,8 @@ struct LostPlaceTabView: View {
                     Label("Einstellungen", systemImage: "gearshape.fill")
                 }
             }
-            .environmentObject(LostPlacesViewModel())
+            .environmentObject(viewModel)
+            .environmentObject(imagePickerViewModel)
             .tint(.black)
             
         }

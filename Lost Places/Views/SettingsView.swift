@@ -13,7 +13,7 @@ struct SettingsView: View {
     @State private var showEditProfile = false
     @State private var logoutError: String?
     @State private var showErrorAlert = false
-    
+    @EnvironmentObject var loginViewModel: LoginViewModel
     var body: some View {
         ZStack {
             LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -25,15 +25,15 @@ struct SettingsView: View {
                             Label("Profil bearbeiten", systemImage: "person.crop.circle")
                         }
                         
-                        Button(role: .destructive, action: logout) {
+                        Button(role: .destructive, action: loginViewModel.logout) {
                             Label("Logout", systemImage: "arrowshape.turn.up.left")
                         }
                     }
                 }
                 .navigationTitle("Einstellungen")
-                .fullScreenCover(isPresented: $showLogin) {
-                    LoginView()
-                }
+//                .fullScreenCover(isPresented: $showLogin) {
+//                    LoginView()
+//                }
                 .sheet(isPresented: $showEditProfile) {
                     EditProfileView()
                 }
@@ -46,15 +46,7 @@ struct SettingsView: View {
         }
     }
     
-    private func logout() {
-        do {
-            try Auth.auth().signOut()
-            showLogin = true
-        } catch {
-            logoutError = error.localizedDescription
-            showErrorAlert = true
-        }
-    }
+    
 }
 #Preview {
     SettingsView()

@@ -6,17 +6,30 @@
 //
 
 import SwiftUI
+import PhotosUI
 
 struct LostPlaceDetailView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
+    @EnvironmentObject var imagePickerViewModel: ImagePickerViewModel
     let place: LostPlace
     
     var body: some View {
+        
         ScrollView {
-            Image(place.imageName)
-                .resizable()
-                .scaledToFit()
             VStack(alignment: .leading, spacing: 16) {
+               AsyncImage(url: URL(string: place.userImages.first ?? ""))
+                //{ image in
+//                    image
+                        //.resizable()
+                   // .scaledToFit()
+               // }
+                PhotosPicker( selection: $imagePickerViewModel.photoPickerItem, label:{ Image(systemName: "plus.rectangle.fill")})
+                
+                if imagePickerViewModel.photoPickerItem != nil {
+                    Button("Bild Hochladen") {
+                        imagePickerViewModel.uploadImage()
+                    }
+                }
                 HStack {
                     Text(place.name)
                         .font(.largeTitle.bold())
@@ -24,7 +37,7 @@ struct LostPlaceDetailView: View {
                     Button {
                         viewModel.toggleFavorite(place)
                     } label: {
-                        Image(systemName: viewModel.favorites.contains(place.id) ? "star.fill" : "star")
+                        Image(systemName: viewModel.favorites.contains(UUID(uuidString: place.id) ?? UUID()) ? "star.fill" : "star")
                             .font(.title2)
                     }
                 }

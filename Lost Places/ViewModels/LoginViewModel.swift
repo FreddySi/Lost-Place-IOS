@@ -15,6 +15,7 @@ class LoginViewModel: ObservableObject {
     @Published var user: FirestoreUser?
     @Published var errorMessage: String?
     @Published var isUsernameAvailable: Bool?
+    @Published var isLoggedIn: Bool = false
 
     private let auth = Auth.auth()
     private let firestore = Firestore.firestore()
@@ -82,10 +83,13 @@ class LoginViewModel: ObservableObject {
             do {
                 let result = try await auth.signIn(withEmail: email, password: password)
                 let authUserId = result.user.uid
+                print("Login erfolgreich:\(authUserId)")
                 self.readUser(userId: authUserId)
+                self.isLoggedIn = true
             } catch {
                 errorMessage = "Login fehlgeschlagen: \(error.localizedDescription)"
                 print(error)
+                self.isLoggedIn = false
             }
         }
     }
@@ -133,6 +137,22 @@ class LoginViewModel: ObservableObject {
     private func checkLoginState() {
         if let currentUser = self.auth.currentUser {
             self.readUser(userId: currentUser.uid)
+        }
+    }
+    
+    func updateLostPlacese(lostPlace: LostPlace){
+        guard let updateUserId = user?.userId else { return }
+        let newData = [
+            "islostPlaces": FieldValue.arrayUnion([lostPlace])        ]
+        Task {
+            do{
+                try await self.firestore
+                    .collection("users")
+                    .document(updateUserId)
+                    .updateData(newData)
+            } catch {
+                print("update failed: \(error)")
+            }
         }
     }
 }

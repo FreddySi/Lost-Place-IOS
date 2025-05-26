@@ -15,25 +15,26 @@ struct FavoritesView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.black, .gray],
+                           startPoint: .topLeading,
+                           endPoint: .bottomTrailing)
                 .ignoresSafeArea()
             
             NavigationStack {
-                
                 VStack{
                     
-                        List(viewModel.places.filter { viewModel.favorites.contains($0.id) }) { place in
-                            NavigationLink(destination: LostPlaceDetailView(place: place)) {
-                                Text(place.name)
-                            }
-                            .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
-                                    viewModel.toggleFavorite(place)
-                                } label: {
-                                    Label("Löschen", systemImage: "trash")
-                                }
+                    List(viewModel.places.filter { viewModel.favorites.contains(UUID(uuidString: $0.id) ?? UUID()) }) { place in
+                        NavigationLink(destination: LostPlaceDetailView(place: place)) {
+                            Text(place.name)
+                        }
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                viewModel.toggleFavorite(place)
+                            } label: {
+                                Label("Löschen", systemImage: "trash")
                             }
                         }
+                    }
                     
                     .navigationTitle("Favoriten")
                     .toolbar {

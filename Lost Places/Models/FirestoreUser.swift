@@ -13,4 +13,6 @@ struct FirestoreUser: Codable {
     let username: String
     let registrationDate: Date
     let shouldReceiveNewsletter: Bool
+    
+    var lostPlaces: [LostPlace] = []
 }

@@ -10,6 +10,7 @@ import SwiftUI
 struct AddFavoritePlaceView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
     @Environment(\.presentationMode) var presentationMode
+    @EnvironmentObject var loginViewModel: LoginViewModel
     @State private var name = ""
     @State private var street = ""
     @State private var houseNumber = ""
@@ -51,6 +52,8 @@ struct AddFavoritePlaceView: View {
                             postalCode: postalCode,
                             city: city
                         )
+                        let lostPlace: LostPlace = LostPlace( name: name, description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)", latitude: 0.0, longitude: 0.0)
+                        loginViewModel.updateLostPlacese(lostPlace: lostPlace )
                         presentationMode.wrappedValue.dismiss()
                     }
                 }

@@ -19,10 +19,10 @@ class LostPlacesViewModel: ObservableObject {
     }
     func addFavoritePlace(name: String, street: String, houseNumber: String, postalCode: String, city: String) {
         let newPlace = LostPlace(
-            id: UUID(),
+           // id: UUID(),
             name: name,
             description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)",
-            imageName: "placeholder-image",
+            //imageName: "placeholder-image",
             latitude: 0.0,
             longitude: 0.0
         )
@@ -39,10 +39,10 @@ class LostPlacesViewModel: ObservableObject {
     }
     
     func toggleFavorite(_ place: LostPlace) {
-        if favorites.contains(place.id) {
-            favorites.remove(place.id)
+        if favorites.contains(UUID(uuidString: place.id) ?? UUID()) {
+            favorites.remove(UUID(uuidString: place.id) ?? UUID())
         } else {
-            favorites.insert(place.id)
+            favorites.insert(UUID(uuidString: place.id) ?? UUID())
         }
         saveFavorites()
     }
@@ -58,7 +58,7 @@ class LostPlacesViewModel: ObservableObject {
     }
     func addImageUrl(_ url: String, to place: LostPlace) {
             if let index = places.firstIndex(where: { $0.id == place.id }) {
-                places[index].imageUrl = url
+              //  places[index].imageUrl = url
                 // Speichern z.B. mit Firestore oder lokal
             }
         }

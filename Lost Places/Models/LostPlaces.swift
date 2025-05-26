@@ -10,17 +10,17 @@ import CoreLocation
 
 
 struct LostPlace: Identifiable, Codable, Hashable {
-    let id: UUID
+    let id: String = UUID().uuidString
     let name: String
     let description: String
-    let imageName: String
+   // let imageName: String?
     let latitude: Double
     let longitude: Double
-    var imageUrl: String?
+   // var imageUrl: String?
     var userImages: [String] = []
 
-    var locationCoordinate: CLLocationCoordinate2D {
-        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-        
-    }
+//    var locationCoordinate: CLLocationCoordinate2D {
+//        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+//        
+//    }
 }

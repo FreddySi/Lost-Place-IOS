@@ -32,6 +32,7 @@ class ImagePickerViewModel: ObservableObject {
                 let response = try await self.imgurRepository.uploadImage(imageData)
 
                 self.uploadedImageUrl = response.data.link
+                print(uploadedImageUrl)
             } catch {
                 self.errorMessage = "Bildupload fehlgeschalgen"
                 print(error)
