@@ -16,32 +16,32 @@ class LoginViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var isUsernameAvailable: Bool?
     @Published var isLoggedIn: Bool = false
-
+    
     private let auth = Auth.auth()
     private let firestore = Firestore.firestore()
-
+    
     var isUserLoggedIn: Bool {
         self.user != nil
     }
-
+    
     init() {
         self.checkLoginState()
     }
-
+    
     // Anonyme Anmeldung entfernt / auskommentiert
-
-//    func loginAnonymously() {
-//        Task {
-//            do {
-//                let result = try await auth.signInAnonymously()
-//                self.createFirestoreUser(username: "anonym", userId: result.user.uid, email: "anonym")
-//            } catch {
-//                errorMessage = "Anmeldung fehlgeschlagen: \(error.localizedDescription)"
-//                print(error)
-//            }
-//        }
-//    }
-
+    
+    //    func loginAnonymously() {
+    //        Task {
+    //            do {
+    //                let result = try await auth.signInAnonymously()
+    //                self.createFirestoreUser(username: "anonym", userId: result.user.uid, email: "anonym")
+    //            } catch {
+    //                errorMessage = "Anmeldung fehlgeschlagen: \(error.localizedDescription)"
+    //                print(error)
+    //            }
+    //        }
+    //    }
+    
     func checkUsernameAvailability(_ username: String) async {
         do {
             let querySnapshot = try await firestore.collection("users")
@@ -49,7 +49,7 @@ class LoginViewModel: ObservableObject {
                 .getDocuments()
             
             DispatchQueue.main.async {
-               
+                
                 self.isUsernameAvailable = querySnapshot.documents.isEmpty
             }
         } catch {
@@ -59,13 +59,13 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
-
+    
     func registerUser(withEmail email: String, username: String, password: String, passwordValidation: String) {
         guard email.contains("@") else {
             self.errorMessage = "Email-Adresse ungültig"
             return
         }
-
+        
         Task {
             do {
                 let result = try await auth.createUser(withEmail: email, password: password)
@@ -77,7 +77,7 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
-
+    
     func loginUser(withEmail email: String, password: String) {
         Task {
             do {
@@ -93,7 +93,7 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
-
+    
     func logout() {
         do {
             try auth.signOut()
@@ -103,7 +103,7 @@ class LoginViewModel: ObservableObject {
             print(error)
         }
     }
-
+    
     private func readUser(userId: String) {
         Task {
             do {
@@ -115,7 +115,7 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
-
+    
     private func createFirestoreUser(username: String, userId: String, email: String) {
         let newUser = FirestoreUser(
             userId: userId,
@@ -124,7 +124,7 @@ class LoginViewModel: ObservableObject {
             registrationDate: Date(),
             shouldReceiveNewsletter: false
         )
-
+        
         do {
             try self.firestore.collection("users").document(userId).setData(from: newUser)
             self.user = newUser
@@ -133,7 +133,7 @@ class LoginViewModel: ObservableObject {
             print(error)
         }
     }
-
+    
     private func checkLoginState() {
         if let currentUser = self.auth.currentUser {
             self.readUser(userId: currentUser.uid)
@@ -142,8 +142,19 @@ class LoginViewModel: ObservableObject {
     
     func updateLostPlacese(lostPlace: LostPlace){
         guard let updateUserId = user?.userId else { return }
+        
         let newData = [
-            "islostPlaces": FieldValue.arrayUnion([lostPlace])        ]
+            "islostPlaces": FieldValue.arrayUnion([
+            [
+                "id": lostPlace.id,
+                "name": lostPlace.name,
+                "description": lostPlace.description,
+                "latitude": lostPlace.latitude,
+                "longitude": lostPlace.longitude,
+                "userImages": lostPlace.userImages,
+            ]
+        ])
+        ]
         Task {
             do{
                 try await self.firestore
@@ -155,4 +166,5 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
+    
 }
