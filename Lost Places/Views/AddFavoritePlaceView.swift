@@ -52,7 +52,7 @@ struct AddFavoritePlaceView: View {
                             postalCode: postalCode,
                             city: city
                         )
-                        let lostPlace: LostPlace = LostPlace( name: name, description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)", latitude: 0.0, longitude: 0.0)
+                        let lostPlace: LostPlaces = LostPlaces( name: name, description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)", latitude: 0.0, longitude: 0.0)
                         loginViewModel.updateLostPlacese(lostPlace: lostPlace )
                         presentationMode.wrappedValue.dismiss()
                     }

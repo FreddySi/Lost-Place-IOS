@@ -10,7 +10,7 @@ import Combine
 
 
 class LostPlacesViewModel: ObservableObject {
-    @Published var places: [LostPlace] = []
+    @Published var places: [LostPlaces] = []
     @Published var favorites: Set<UUID> = []
     
     init() {
@@ -18,7 +18,7 @@ class LostPlacesViewModel: ObservableObject {
         loadFavorites()
     }
     func addFavoritePlace(name: String, street: String, houseNumber: String, postalCode: String, city: String) {
-        let newPlace = LostPlace(
+        let newPlace = LostPlaces(
            // id: UUID(),
             name: name,
             description: "Adresse: \(street) \(houseNumber), \(postalCode) \(city)",
@@ -33,12 +33,12 @@ class LostPlacesViewModel: ObservableObject {
     private func loadPlaces() {
         guard let url = Bundle.main.url(forResource: "lostplaces", withExtension: "json"),
               let data = try? Data(contentsOf: url),
-              let decoded = try? JSONDecoder().decode([LostPlace].self, from: data)
+              let decoded = try? JSONDecoder().decode([LostPlaces].self, from: data)
         else { return }
         places = decoded
     }
     
-    func toggleFavorite(_ place: LostPlace) {
+    func toggleFavorite(_ place: LostPlaces) {
         if favorites.contains(UUID(uuidString: place.id) ?? UUID()) {
             favorites.remove(UUID(uuidString: place.id) ?? UUID())
         } else {
@@ -56,13 +56,13 @@ class LostPlacesViewModel: ObservableObject {
         let ids = favorites.map { $0.uuidString }
         UserDefaults.standard.set(ids, forKey: "favorites")
     }
-    func addImageUrl(_ url: String, to place: LostPlace) {
+    func addImageUrl(_ url: String, to place: LostPlaces) {
             if let index = places.firstIndex(where: { $0.id == place.id }) {
-              //  places[index].imageUrl = url
+               // places[index].imageUrl = url
                 // Speichern z.B. mit Firestore oder lokal
             }
         }
-    func addUserImage(_ url: String, to place: LostPlace) {
+    func addUserImage(_ url: String, to place: LostPlaces) {
             if let index = places.firstIndex(where: { $0.id == place.id }) {
                 places[index].userImages.append(url)
             }

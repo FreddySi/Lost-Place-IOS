@@ -11,7 +11,7 @@ import PhotosUI
 struct LostPlaceDetailView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
     @EnvironmentObject var imagePickerViewModel: ImagePickerViewModel
-    let place: LostPlace
+    let place: LostPlaces
     
     var body: some View {
         

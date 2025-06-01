@@ -11,48 +11,52 @@ import SwiftUI
 struct LostPlaceTabView: View {
     @StateObject private var viewModel = LostPlacesViewModel()
     @StateObject private var imagePickerViewModel = ImagePickerViewModel()
+    @StateObject private var loginViewModel = LoginViewModel()
+    
     var body: some View {
         
-            
-            TabView {
+        
+        TabView {
+            Tab("Lost Places", systemImage: "photo.badge.plus") {
                 NavigationStack {
                     LostPlaceListView()
                         .navigationTitle("Lost Places")
-                }
-                .tabItem {
-                    Label("Lost Places", systemImage: "photo.badge.plus")
+                       // .foregroundColor(.white)
                 }
                 
+            }
+            
+            Tab("Karte", systemImage: "map.fill"){
                 NavigationStack {
                     MapView()
                         .navigationTitle("Karte")
                 }
-                .tabItem {
-                    Label("Karte", systemImage: "map.fill")
-                }
                 
+            }
+            
+            Tab("Favoriten", systemImage: "star.fill"){
                 NavigationStack {
                     FavoritesView()
                         .navigationTitle("Favoriten")
                 }
-                .tabItem {
-                    Label("Favoriten", systemImage: "star.fill")
-                }
                 
+            }
+            
+            Tab("Einstellungen", systemImage: "gearshape.fill"){
                 NavigationStack {
                     SettingsView()
                         .navigationTitle("Einstellungen")
                 }
-                .tabItem {
-                    Label("Einstellungen", systemImage: "gearshape.fill")
-                }
+                
             }
-            .environmentObject(viewModel)
-            .environmentObject(imagePickerViewModel)
-            .tint(.black)
-            
         }
+        .environmentObject(loginViewModel)
+        .environmentObject(viewModel)
+        .environmentObject(imagePickerViewModel)
+        .tint(.white)
+        
     }
+}
 
 #Preview {
     LostPlaceTabView()

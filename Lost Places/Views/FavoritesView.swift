@@ -15,13 +15,14 @@ struct FavoritesView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, .gray],
+            LinearGradient(colors: [.white, .black],
                            startPoint: .topLeading,
                            endPoint: .bottomTrailing)
                 .ignoresSafeArea()
+
+//                .ignoresSafeArea(.all)
             
-            NavigationStack {
-                VStack{
+                
                     
                     List(viewModel.places.filter { viewModel.favorites.contains(UUID(uuidString: $0.id) ?? UUID()) }) { place in
                         NavigationLink(destination: LostPlaceDetailView(place: place)) {
@@ -35,8 +36,9 @@ struct FavoritesView: View {
                             }
                         }
                     }
-                    
-                    .navigationTitle("Favoriten")
+                    .listStyle(.plain)
+                    .navigationTitle("Favoriten").tint(.white)
+                   // .foregroundColor(.white)
                     .toolbar {
                         ToolbarItem(placement: .primaryAction) {
                             Button(action: { showAddFavorite = true }) {
@@ -48,10 +50,11 @@ struct FavoritesView: View {
                     .sheet(isPresented: $showAddFavorite) {
                         AddFavoritePlaceView()
                             .environmentObject(viewModel)
+                            .presentationDragIndicator(.visible)
                     }
-                }
+                
                 .padding()
-            }
+            
         }
     }
 }

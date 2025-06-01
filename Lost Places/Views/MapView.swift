@@ -21,8 +21,10 @@ struct MapView: View {
                 Button("Suchen") {
                     self.viewModel.getCoordinates(for: searchText)
                 }
+                
             }
-
+            .padding(.horizontal, 15)
+            
             .disabled(
                 self.viewModel.currentUserCoordinates == nil
                 || self.viewModel.searchedCoordinates == nil

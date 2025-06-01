@@ -18,7 +18,7 @@ struct SettingsView: View {
         ZStack {
             LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
-            NavigationStack {
+        //    NavigationStack {
                 Form {
                     Section(header: Text("Account")) {
                         Button(action: { showEditProfile = true }) {
@@ -30,19 +30,23 @@ struct SettingsView: View {
                         }
                     }
                 }
+                .formStyle(.columns)
                 .navigationTitle("Einstellungen")
 //                .fullScreenCover(isPresented: $showLogin) {
 //                    LoginView()
 //                }
                 .sheet(isPresented: $showEditProfile) {
                     EditProfileView()
+                        .presentationDragIndicator(.visible)
                 }
                 .alert("Fehler beim Logout", isPresented: $showErrorAlert) {
                     Button("OK", role: .cancel) {}
                 } message: {
                     Text(logoutError ?? "Unbekannter Fehler")
                 }
-            }
+           // }
+         //   .padding()
+            Spacer()
         }
     }
     

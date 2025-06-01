@@ -140,20 +140,20 @@ class LoginViewModel: ObservableObject {
         }
     }
     
-    func updateLostPlacese(lostPlace: LostPlace){
+    func updateLostPlacese(lostPlace: LostPlaces){
         guard let updateUserId = user?.userId else { return }
         
         let newData = [
             "islostPlaces": FieldValue.arrayUnion([
-            [
-                "id": lostPlace.id,
-                "name": lostPlace.name,
-                "description": lostPlace.description,
-                "latitude": lostPlace.latitude,
-                "longitude": lostPlace.longitude,
-                "userImages": lostPlace.userImages,
-            ]
-        ])
+                [
+                    "id": lostPlace.id,
+                    "name": lostPlace.name,
+                    "description": lostPlace.description,
+                    "latitude": lostPlace.latitude,
+                    "longitude": lostPlace.longitude,
+                    "userImages": lostPlace.userImages,
+                ]
+            ])
         ]
         Task {
             do{
@@ -166,5 +166,32 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
-    
+//    func userImageUpdate(lostPlace: LostPlace){
+//        guard let updateUserId = user?.userId else { return }
+//        
+//        let newDatas: [String: Any] = [
+//            "islostPlaces": FieldValue.arrayUnion([
+//                [
+//                    "id": lostPlace.id,
+//                    "name": lostPlace.name,
+//                    "description": lostPlace.description,
+//                    "latitude": lostPlace.latitude,
+//                    "longitude": lostPlace.longitude,
+//                    "userImages": lostPlace.userImages
+//                ]
+//            ])
+//        ]
+//        
+//        
+//        Task {
+//            do {
+//                try await self.firestore
+//                    .collection("users")
+//                    .document(updateUserId)
+//                    .updateData(newDatas)
+//            } catch {
+//                print("Update failed: \(error)")
+//            }
+//        }
+//    }
 }
