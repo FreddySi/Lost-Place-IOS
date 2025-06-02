@@ -56,11 +56,13 @@ struct AddFavoritePlaceView: View {
                         loginViewModel.updateLostPlacese(lostPlace: lostPlace )
                         presentationMode.wrappedValue.dismiss()
                     }
+                    .tint(.black)
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Abbrechen") {
                         presentationMode.wrappedValue.dismiss()
                     }
+                    .tint(.black)
                 }
             }
             .alert("Fehler", isPresented: $showErrorAlert) {

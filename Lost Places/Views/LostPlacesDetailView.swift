@@ -24,11 +24,14 @@ struct LostPlaceDetailView: View {
                    // .scaledToFit()
                // }
                 PhotosPicker( selection: $imagePickerViewModel.photoPickerItem, label:{ Image(systemName: "plus.rectangle.fill")})
+                    .tint(.black)
                 
                 if imagePickerViewModel.photoPickerItem != nil {
                     Button("Bild Hochladen") {
                         imagePickerViewModel.uploadImage()
+                        //To do firebase upload image url
                     }
+                    .tint(.blue)
                 }
                 HStack {
                     Text(place.name)

@@ -16,7 +16,7 @@ struct SettingsView: View {
     @EnvironmentObject var loginViewModel: LoginViewModel
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.white, .black], startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
         //    NavigationStack {
                 Form {

@@ -15,11 +15,11 @@ struct LostPlaceListView: View {
     
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.white, .black], startPoint: .topLeading, endPoint: .bottomTrailing)
                 .ignoresSafeArea()
             
             
-            List(viewModel.places) { place in
+            List(loginViewModel.user?.lostPlaces ?? []) { place in
                 NavigationLink(value: place) {
                     HStack {
                         AsyncImage(url: URL(string: place.userImages.first ?? "")
@@ -40,6 +40,7 @@ struct LostPlaceListView: View {
                                 .lineLimit(2)
                                 .foregroundColor(.secondary)
                         }
+                        .padding()
                     }
                 }
             }

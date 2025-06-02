@@ -109,6 +109,7 @@ class LoginViewModel: ObservableObject {
             do {
                 let document = try await self.firestore.collection("users").document(userId).getDocument()
                 self.user = try document.data(as: FirestoreUser.self)
+                print(user)
             } catch {
                 errorMessage = "Benutzer lesen: \(error.localizedDescription)"
                 print(error)
@@ -144,7 +145,7 @@ class LoginViewModel: ObservableObject {
         guard let updateUserId = user?.userId else { return }
         
         let newData = [
-            "islostPlaces": FieldValue.arrayUnion([
+            "lostPlaces": FieldValue.arrayUnion([
                 [
                     "id": lostPlace.id,
                     "name": lostPlace.name,
@@ -161,37 +162,40 @@ class LoginViewModel: ObservableObject {
                     .collection("users")
                     .document(updateUserId)
                     .updateData(newData)
+                readUser(userId: updateUserId)
             } catch {
                 print("update failed: \(error)")
             }
         }
+        
     }
-//    func userImageUpdate(lostPlace: LostPlace){
-//        guard let updateUserId = user?.userId else { return }
-//        
-//        let newDatas: [String: Any] = [
-//            "islostPlaces": FieldValue.arrayUnion([
-//                [
-//                    "id": lostPlace.id,
-//                    "name": lostPlace.name,
-//                    "description": lostPlace.description,
-//                    "latitude": lostPlace.latitude,
-//                    "longitude": lostPlace.longitude,
-//                    "userImages": lostPlace.userImages
-//                ]
-//            ])
-//        ]
-//        
-//        
-//        Task {
-//            do {
-//                try await self.firestore
-//                    .collection("users")
-//                    .document(updateUserId)
-//                    .updateData(newDatas)
-//            } catch {
-//                print("Update failed: \(error)")
-//            }
-//        }
-//    }
+    func userImageUpdate(lostPlace: LostPlaces, image: String?){
+        guard let updateUserId = user?.userId, let image = image else  { return }
+        
+        let newDatas: [String: Any] = [
+            "lostPlaces": FieldValue.arrayUnion([
+                [
+                    "id": lostPlace.id,
+                    "name": lostPlace.name,
+                    "description": lostPlace.description,
+                    "latitude": lostPlace.latitude,
+                    "longitude": lostPlace.longitude,
+                    "userImages": lostPlace.userImages
+                    
+                ]
+            ])
+        ]
+        
+        
+        Task {
+            do {
+                try await self.firestore
+                    .collection("users")
+                    .document(updateUserId)
+                  //  .whereField("id", isIn: <#T##[Any]#>)
+            } catch {
+                print("Update failed: \(error)")
+            }
+        }
+    }
 }

@@ -55,6 +55,7 @@ struct EditProfileView: View {
                 Button("Speichern") {
                     saveChanges()
                 }
+                .tint(.black)
             }
             .navigationTitle("Profil bearbeiten")
             .onAppear {
@@ -65,6 +66,7 @@ struct EditProfileView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Abbrechen") { dismiss() }
+                        .tint(.black)
                 }
             }
         }

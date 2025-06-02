@@ -11,6 +11,7 @@ import PhotosUI
 
 struct FavoritesView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
+    @EnvironmentObject var loginViewModel: LoginViewModel
     @State private var showAddFavorite = false
     
     var body: some View {
@@ -24,7 +25,7 @@ struct FavoritesView: View {
             
                 
                     
-                    List(viewModel.places.filter { viewModel.favorites.contains(UUID(uuidString: $0.id) ?? UUID()) }) { place in
+            List(loginViewModel.user?.lostPlaces ?? []) { place in
                         NavigationLink(destination: LostPlaceDetailView(place: place)) {
                             Text(place.name)
                         }

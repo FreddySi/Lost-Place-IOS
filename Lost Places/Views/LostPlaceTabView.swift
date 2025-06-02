@@ -21,7 +21,7 @@ struct LostPlaceTabView: View {
                 NavigationStack {
                     LostPlaceListView()
                         .navigationTitle("Lost Places")
-                       // .foregroundColor(.white)
+                    // .foregroundColor(.white)
                 }
                 
             }
@@ -53,7 +53,7 @@ struct LostPlaceTabView: View {
         .environmentObject(loginViewModel)
         .environmentObject(viewModel)
         .environmentObject(imagePickerViewModel)
-        .tint(.white)
+        .tint(.orange)
         
     }
 }
