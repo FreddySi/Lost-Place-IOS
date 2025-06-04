@@ -19,6 +19,7 @@ struct MapView: View {
                            startPoint: .topLeading,
                            endPoint: .bottomTrailing)
             .ignoresSafeArea(.all)
+            
             VStack {
                 HStack {
                     TextField("Adresssuche", text: $searchText)
@@ -53,7 +54,7 @@ struct MapView: View {
                             .stroke(.red, lineWidth: 3)
                     }
                 }
-                .mapStyle(.hybrid)
+                .mapStyle(.standard)
                 .mapControls {
                     MapUserLocationButton()
                 }

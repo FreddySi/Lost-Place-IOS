@@ -11,6 +11,7 @@ struct AddFavoritePlaceView: View {
     @EnvironmentObject var viewModel: LostPlacesViewModel
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var loginViewModel: LoginViewModel
+    
     @State private var name = ""
     @State private var street = ""
     @State private var houseNumber = ""

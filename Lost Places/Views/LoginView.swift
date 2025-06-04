@@ -24,7 +24,7 @@ struct LoginView: View {
     var body: some View {
         NavigationStack{
             ZStack {
-                LinearGradient(colors: [.black, .gray], startPoint: .topLeading, endPoint: .bottomTrailing)
+                LinearGradient(colors: [.white, .black], startPoint: .topLeading, endPoint: .bottomTrailing)
                     .ignoresSafeArea()
                 VStack(spacing: 20) {
                     Text("Login")

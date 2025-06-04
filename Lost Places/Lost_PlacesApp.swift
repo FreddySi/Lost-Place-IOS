@@ -16,6 +16,7 @@ struct Lost_PlacesApp: App {
         
     }
     @StateObject private var userviewModel = LoginViewModel()
+   
     var body: some Scene {
         WindowGroup {
             if userviewModel.isUserLoggedIn {
@@ -25,5 +26,6 @@ struct Lost_PlacesApp: App {
             }
         }
         .environmentObject(userviewModel)
+        
     }
 }
