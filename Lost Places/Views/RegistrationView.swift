@@ -27,8 +27,6 @@ struct RegistrationView: View {
                 .ignoresSafeArea()
             NavigationStack {
                 VStack(spacing: 20) {
-                    Text("Registrieren")
-                        .font(.largeTitle).bold()
                     
                     TextField("E-Mail", text: $email)
                         .keyboardType(.emailAddress)
