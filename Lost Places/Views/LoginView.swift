@@ -36,7 +36,7 @@ struct LoginView: View {
                         .autocapitalization(.none)
                         .autocorrectionDisabled()
                         .padding()
-                        .background(Color(.secondarySystemBackground))
+                        .background(LinearGradient(colors: [.white, .gray], startPoint: .topLeading, endPoint: .bottomTrailing))
                         .cornerRadius(10)
                     
                     Group {
@@ -47,20 +47,50 @@ struct LoginView: View {
                         }
                     }
                     .padding()
-                    .background(Color(.secondarySystemBackground))
+                    .background(LinearGradient(colors: [.white, .gray], startPoint: .topLeading, endPoint: .bottomTrailing))
                     .cornerRadius(10)
                     
                     Button(action: { isSecure.toggle() }) {
-                        Text(isSecure ? "Passwort anzeigen" : "Passwort verbergen")
-                            .font(.caption)
-                            .foregroundColor(.white)
+                        HStack(spacing: 4) {
+                            Text(isSecure ? "Passwort anzeigen" : "Passwort verbergen")
+                            Image(systemName: "eye")
+                                .font(.caption2)
+                        }
+                        .font(.caption)
+                        .foregroundColor(.white)
+                        .underline()
                     }
+//
+//                    Button(action: { isSecure.toggle() }) {
+//                        Text(isSecure ? "Passwort anzeigen" : "Passwort verbergen")
+//                            .font(.caption)
+//                            .foregroundColor(.white)
+//                            .padding(.horizontal, 8)
+//                            .padding(.vertical, 4)
+//                            .background(Color.white.opacity(0.2))
+//                            .cornerRadius(6)
+//                    }
                     
                     Button(action: { showResetPassword = true }) {
-                        Text("Passwort vergessen?")
-                            .font(.caption)
-                            .foregroundColor(.white)
+                        HStack(spacing: 4) {
+                            Text("Passwort vergessen?")
+                            Image(systemName: "key.fill")
+                                .font(.caption2)
+                        }
+                        .font(.caption)
+                        .foregroundColor(.white)
+                        .underline()
                     }
+                    
+//                    Button(action: { showResetPassword = true }) {
+//                        Text("Passwort vergessen?")
+//                            .font(.caption)
+//                            .foregroundColor(.white)
+//                            .padding(.horizontal, 8)
+//                            .padding(.vertical, 4)
+//                            .background(Color.white.opacity(0.2))
+//                            .cornerRadius(6)
+//                    }
                     .sheet(isPresented: $showResetPassword) {
                         ResetPasswordView(email: $email)
                     }
@@ -69,16 +99,27 @@ struct LoginView: View {
                         Text("Login")
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.blue)
-                            .foregroundColor(.white)
+                            .background(LinearGradient(colors: [.white, .gray], startPoint: .topLeading, endPoint: .bottomTrailing))
+                            .foregroundColor(.black)
                             .cornerRadius(10)
                     }
                     
                     Button(action: { showRegistration = true }) {
-                        Text("Noch keinen Account? Registrieren")
-                            .font(.footnote)
-                            .foregroundColor(.blue)
+                        HStack(spacing: 4) {
+                            Text("Noch keinen Account? Registrieren")
+                            Image(systemName: "person.badge.plus")
+                                .font(.caption2)
+                        }
+                        .font(.footnote)
+                        .foregroundColor(.white)
+                        .underline()
                     }
+                    
+//                    Button(action: { showRegistration = true }) {
+//                        Text("Noch keinen Account? Registrieren")
+//                            .font(.footnote)
+//                            .foregroundColor(.white)
+//                    }
                     .sheet(isPresented: $showRegistration) {
                         RegistrationView()
                     }

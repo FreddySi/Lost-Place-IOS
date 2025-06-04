@@ -21,20 +21,23 @@ struct SettingsView: View {
         //    NavigationStack {
                 Form {
                     Section(header: Text("Account")) {
-                        Button(action: { showEditProfile = true }) {
-                            Label("Profil bearbeiten", systemImage: "person.crop.circle")
-                        }
-                        
-                        Button(role: .destructive, action: loginViewModel.logout) {
+                        Button(role: .destructive) {
+                            loginViewModel.logout()
+                            showLogin = true
+                        } label: {
                             Label("Logout", systemImage: "arrowshape.turn.up.left")
                         }
+                        
+//                        Button(role: .destructive, action: loginViewModel.logout) {
+//                            Label("Logout", systemImage: "arrowshape.turn.up.left")
+//                        }
                     }
                 }
                 .formStyle(.columns)
                 .navigationTitle("Einstellungen")
-//                .fullScreenCover(isPresented: $showLogin) {
-//                    LoginView()
-//                }
+                .fullScreenCover(isPresented: $showLogin) {
+                    LoginView()
+                }
                 .sheet(isPresented: $showEditProfile) {
                     EditProfileView()
                         .presentationDragIndicator(.visible)
@@ -45,7 +48,7 @@ struct SettingsView: View {
                     Text(logoutError ?? "Unbekannter Fehler")
                 }
            // }
-         //   .padding()
+            .padding()
             Spacer()
         }
     }
